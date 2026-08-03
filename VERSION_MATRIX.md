@@ -1,7 +1,5 @@
 # Version Compatibility Matrix
-
 This document records compatibility between core system components to support future deployments and rollback analysis.
-
 | Component | Current Version | Minimum Compatible Version | Notes |
 |-----------|-----------------|----------------------------|-------|
 | Architecture | 3.0.0 | 3.0.0 | Master baseline |
