@@ -53,3 +53,42 @@ Every bridge message shall contain at minimum:
 
 These message types are now part of the V3 public contract.
 Any addition or rename requires a new approved ADR.
+
+---
+
+## Detailed Payload Examples
+
+### SUBMIT_ORDER (Python → Bridge)
+
+{
+  "message_type": "SUBMIT_ORDER",
+  "message_id": "550e8400-e29b-41d4-a716-446655440010",
+  "correlation_id": "123e4567-e89b-12d3-a456-426614174010",
+  "timestamp": "2026-08-05T14:30:05Z",
+  "payload": {
+    "order_id": "550e8400-e29b-41d4-a716-446655440011",
+    "symbol": "XAUUSDm",
+    "direction": "BUY",
+    "volume_lots": 0.05,
+    "price": 2035.50,
+    "stop_loss": 2030.00,
+    "take_profit": 2050.00,
+    "execution_mode": "AUTO"
+  }
+}
+
+### ORDER_ACCEPTED (Bridge → Python)
+
+{
+  "message_type": "ORDER_ACCEPTED",
+  "message_id": "550e8400-e29b-41d4-a716-446655440012",
+  "correlation_id": "123e4567-e89b-12d3-a456-426614174010",
+  "timestamp": "2026-08-05T14:30:06Z",
+  "payload": {
+    "order_id": "550e8400-e29b-41d4-a716-446655440011",
+    "broker_ticket": "987654321",
+    "fill_price": 2035.52,
+    "fill_volume_lots": 0.05,
+    "slippage_pips": 0.2
+  }
+}

@@ -2,10 +2,114 @@ openapi: 3.1.0
 info:
   title: TBOT-V3 Public API
   version: 3.1.1
-  description: >
+  description: |
     Frozen public API contract for Project V3.
     This file is the single source of truth for SDK generation and validation.
-    Detailed paths will be expanded in a subsequent Stage 5 commit.
-paths: {}
+
+    IMPORTANT: TradingView webhook support is a future extension and is NOT part of this V3 runtime contract freeze.
+servers:
+  - url: /api/v1
+    description: V3 Production API
+paths:
+  /recommendations/{id}/approve:
+    post:
+      summary: Approve a pending trade recommendation
+      description: Authorizes the Execution Engine to submit the recommended trade to the broker.
+      operationId: approveRecommendation
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RecommendationApprovalRequest'
+      responses:
+        '200':
+          description: Recommendation approved and submitted to execution queue.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RecommendationApprovalResponse'
+        '409':
+          description: Recommendation expired or already processed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '423':
+          description: System is in HALTED state.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
 components:
-  schemas: {}
+  schemas:
+    ExecutionMode:
+      type: string
+      enum: [SHADOW, RECOMMENDATION, SEMI_AUTO, AUTO]
+      description: Controlled by the single authenticated operator.
+    TradeDecision:
+      type: string
+      enum: [IGNORE, SHADOW, RECOMMEND, LIVE]
+      description: Output of the Trade Decision Engine (ADR-009).
+    RecommendationStatus:
+      type: string
+      enum: [PENDING, APPROVED, REJECTED, EXPIRED, EXECUTED]
+      description: Lifecycle state of a trade recommendation.
+    CircuitBreakerState:
+      type: string
+      enum: [NORMAL, HALTED]
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message, correlation_id, timestamp]
+          properties:
+            code:
+              type: string
+              description: Uppercase frozen error code (e.g., CIRCUIT_BREAKER_HALTED)
+            message:
+              type: string
+              description: Human-readable description (no sensitive data)
+            correlation_id:
+              type: string
+              format: uuid
+              description: Traced across REST, events, and bridge messages
+            timestamp:
+              type: string
+              format: date-time
+    RecommendationApprovalRequest:
+      type: object
+      properties:
+        operator_notes:
+          type: string
+          maxLength: 255
+          description: Optional audit note for the approval action.
+    RecommendationApprovalResponse:
+      type: object
+      properties:
+        recommendation_id:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum: [APPROVED, EXECUTED]
+        execution_queue_id:
+          type: string
+          format: uuid
+        timestamp:
+          type: string
+          format: date-time
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      description: Single-operator authentication token
