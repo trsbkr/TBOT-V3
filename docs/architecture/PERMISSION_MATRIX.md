@@ -1,5 +1,8 @@
 # Permission Matrix (RBAC)
 
+ **⚠️ V3 Scope Clarification:** Version 3 implements a **single authenticated operator/admin account** with full administrative authority. The VIEWER, OPERATOR, and ANALYST roles documented below represent the **target future RBAC model** and are included for architectural planning only. They are **not implemented in V3** and shall not be treated as Phase 10 deliverables. Multi-user support is reserved for a future ADR.
+
+
 Access to routes and actions is strictly controlled by Role-Based Access Control (RBAC). The frontend shall hide or disable UI elements for which the authenticated user lacks permission.
 
 ## Defined Roles

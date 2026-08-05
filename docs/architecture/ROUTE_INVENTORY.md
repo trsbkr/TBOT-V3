@@ -17,6 +17,5 @@ This document defines the logical frontend routes for the V3 Dashboard. Every ro
 | `/runtime` | Runtime Monitoring | AppLayout | VIEWER | Engine, bridge, queue, and heartbeat health metrics. | ADR-001, ADR-008 |
 | `/audit` | Audit & Events | AppLayout | ADMIN | System events, credential updates, and operational audit trail. | ADR-006 |
 | `/settings` | System Settings | AppLayout | ADMIN | Non-strategy configuration (e.g., instance naming, UI preferences). | ADR-006 |
-| `/admin/users` | User Administration | AdminLayout | ADMIN | Access control and role assignment. | N/A |
-| `/admin/system` | System Administration | AdminLayout | ADMIN | Maintenance, emergency overrides, and operational controls. | ADR-003 |
+| `/admin/users` | User Administration | AdminLayout | ADMIN | **Future scope placeholder** — reserved for a future multi-user version; not implemented in V3. | N/A |
 | `/help` | Help & Reference | PublicLayout | VIEWER | Documentation access and system guides. | N/A |

@@ -8,8 +8,12 @@ Dashboard → Signal Monitor → Review multi-timeframe signal cards → Observe
 ## 2. Review Qualified Recommendation
 Signal Monitor → Trade Recommendations → Select pending recommendation → Review Qualification Summary (Confidence Score, Expected Move, Risk Assessment, Qualification Reason).
 
-## 3. Approve Recommendation (OPERATOR_CONFIRMATION Mode)
-Trade Recommendations → Review Recommendation Package → Click "Approve Execution" → System transitions state to CONFIRMED → Execution Queue.
+## 3. Execute Trade (Based on Active Execution Mode)
+Trade Recommendations → Review Recommendation Package (Entry, SL, TP, Confidence, Expected Move, Risk) → Action depends on active Execution Mode:
+- **SHADOW**: No action required (trade remains simulated).
+- **RECOMMENDATION**: Operator copies parameters and executes manually outside the bot.
+- **SEMI_AUTO**: Operator monitors countdown; may click "Cancel" before timer expires, otherwise bot executes automatically.
+- **AUTO**: Bot executes automatically upon qualification (no manual intervention required on this page).
 
 ## 4. Observe Execution Lifecycle
 Execution Queue → Monitor trade state transitions (CONFIRMED → SUBMITTED → FILLED) → Observe bridge and MT5 EA acknowledgement logs.
