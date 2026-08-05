@@ -10,19 +10,78 @@ info:
 servers:
   - url: /api/v1
     description: V3 Production API
+
 paths:
+  /runtime/status:
+    get:
+      summary: Get current runtime status
+      operationId: getRuntimeStatus
+      responses:
+        '200':
+          description: Current runtime status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RuntimeStatus'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '503':
+          $ref: '#/components/responses/RuntimeUnavailable'
+
+  /dashboard/summary:
+    get:
+      summary: Get dashboard summary
+      operationId: getDashboardSummary
+      responses:
+        '200':
+          description: Dashboard summary payload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DashboardSummary'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /recommendations:
+    get:
+      summary: List active recommendations
+      operationId: listRecommendations
+      responses:
+        '200':
+          description: List of recommendations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Recommendation'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /recommendations/{id}:
+    get:
+      summary: Get a single recommendation
+      operationId: getRecommendation
+      parameters:
+        - $ref: '#/components/parameters/RecommendationId'
+      responses:
+        '200':
+          description: Recommendation detail
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Recommendation'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
   /recommendations/{id}/approve:
     post:
       summary: Approve a pending trade recommendation
-      description: Authorizes the Execution Engine to submit the recommended trade to the broker.
       operationId: approveRecommendation
       parameters:
-        - name: id
-          in: path
-          required: true
-          schema:
-            type: string
-            format: uuid
+        - $ref: '#/components/parameters/RecommendationId'
       requestBody:
         required: true
         content:
@@ -31,40 +90,218 @@ paths:
               $ref: '#/components/schemas/RecommendationApprovalRequest'
       responses:
         '200':
-          description: Recommendation approved and submitted to execution queue.
+          description: Recommendation approved and submitted to execution queue
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/RecommendationApprovalResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
         '409':
-          description: Recommendation expired or already processed.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Error'
+          $ref: '#/components/responses/Conflict'
         '423':
-          description: System is in HALTED state.
+          $ref: '#/components/responses/CircuitBreakerHalted'
+
+  /recommendations/{id}/reject:
+    post:
+      summary: Reject a pending trade recommendation
+      operationId: rejectRecommendation
+      parameters:
+        - $ref: '#/components/parameters/RecommendationId'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RecommendationRejectionRequest'
+      responses:
+        '200':
+          description: Recommendation rejected
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Error'
+                $ref: '#/components/schemas/RecommendationRejectionResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '423':
+          $ref: '#/components/responses/CircuitBreakerHalted'
+
+  /positions:
+    get:
+      summary: List open live positions
+      operationId: listPositions
+      responses:
+        '200':
+          description: Open positions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Position'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /journal:
+    get:
+      summary: List trade journal entries
+      operationId: listJournalEntries
+      responses:
+        '200':
+          description: Trade journal entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/JournalEntry'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /strategy:
+    get:
+      summary: Get strategy configuration
+      operationId: getStrategy
+      responses:
+        '200':
+          description: Current strategy configuration
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StrategyConfig'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    put:
+      summary: Update strategy configuration
+      operationId: updateStrategy
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StrategyConfig'
+      responses:
+        '200':
+          description: Strategy configuration updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StrategyConfig'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '400':
+          $ref: '#/components/responses/ValidationError'
+
+  /risk:
+    get:
+      summary: Get risk configuration
+      operationId: getRisk
+      responses:
+        '200':
+          description: Current risk configuration
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RiskConfig'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    put:
+      summary: Update risk configuration
+      operationId: updateRisk
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RiskConfig'
+      responses:
+        '200':
+          description: Risk configuration updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RiskConfig'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '400':
+          $ref: '#/components/responses/ValidationError'
+
+  /system/halt:
+    post:
+      summary: Trigger emergency halt
+      operationId: systemHalt
+      responses:
+        '200':
+          description: System halted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SystemActionResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /system/resume:
+    post:
+      summary: Clear halt and resume operations
+      operationId: systemResume
+      responses:
+        '200':
+          description: System resumed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SystemActionResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
 components:
+  parameters:
+    RecommendationId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+
   schemas:
     ExecutionMode:
       type: string
       enum: [SHADOW, RECOMMENDATION, SEMI_AUTO, AUTO]
       description: Controlled by the single authenticated operator.
+
     TradeDecision:
       type: string
       enum: [IGNORE, SHADOW, RECOMMEND, LIVE]
       description: Output of the Trade Decision Engine (ADR-009).
+
     RecommendationStatus:
       type: string
       enum: [PENDING, APPROVED, REJECTED, EXPIRED, EXECUTED]
       description: Lifecycle state of a trade recommendation.
+
     CircuitBreakerState:
       type: string
       enum: [NORMAL, HALTED]
+
+    RecoveryState:
+      type: string
+      enum: [INACTIVE, ACTIVE]
+
+    TradeDirection:
+      type: string
+      enum: [BUY, SELL]
+
+    RuntimeState:
+      type: string
+      enum: [STOPPED, STARTING, RUNNING, DEGRADED, HALTED]
+
     Error:
       type: object
       required: [error]
@@ -75,24 +312,89 @@ components:
           properties:
             code:
               type: string
-              description: Uppercase frozen error code (e.g., CIRCUIT_BREAKER_HALTED)
             message:
               type: string
-              description: Human-readable description (no sensitive data)
             correlation_id:
               type: string
               format: uuid
-              description: Traced across REST, events, and bridge messages
             timestamp:
               type: string
               format: date-time
+
+    RuntimeStatus:
+      type: object
+      properties:
+        state:
+          $ref: '#/components/schemas/RuntimeState'
+        execution_mode:
+          $ref: '#/components/schemas/ExecutionMode'
+        circuit_breaker_state:
+          $ref: '#/components/schemas/CircuitBreakerState'
+        recovery_state:
+          $ref: '#/components/schemas/RecoveryState'
+        uptime_seconds:
+          type: integer
+        timestamp:
+          type: string
+          format: date-time
+
+    DashboardSummary:
+      type: object
+      properties:
+        runtime_status:
+          $ref: '#/components/schemas/RuntimeStatus'
+        open_positions_count:
+          type: integer
+        unrealized_pnl:
+          type: number
+        realized_pnl_today:
+          type: number
+        daily_live_trades_used:
+          type: integer
+        daily_safety_ceiling:
+          type: integer
+        latest_recommendation:
+          $ref: '#/components/schemas/Recommendation'
+
+    Recommendation:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        symbol:
+          type: string
+        direction:
+          $ref: '#/components/schemas/TradeDirection'
+        entry_price:
+          type: number
+        stop_loss:
+          type: number
+        take_profit:
+          type: number
+        position_size_lots:
+          type: number
+        confidence_score:
+          type: number
+        expected_move_pips:
+          type: number
+        risk_score:
+          type: string
+        qualification_reason:
+          type: string
+        status:
+          $ref: '#/components/schemas/RecommendationStatus'
+        created_at:
+          type: string
+          format: date-time
+
     RecommendationApprovalRequest:
       type: object
       properties:
         operator_notes:
           type: string
           maxLength: 255
-          description: Optional audit note for the approval action.
+
     RecommendationApprovalResponse:
       type: object
       properties:
@@ -108,8 +410,185 @@ components:
         timestamp:
           type: string
           format: date-time
+
+    RecommendationRejectionRequest:
+      type: object
+      properties:
+        operator_notes:
+          type: string
+          maxLength: 255
+
+    RecommendationRejectionResponse:
+      type: object
+      properties:
+        recommendation_id:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum: [REJECTED]
+        timestamp:
+          type: string
+          format: date-time
+
+    Position:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        symbol:
+          type: string
+        direction:
+          $ref: '#/components/schemas/TradeDirection'
+        volume_lots:
+          type: number
+        entry_price:
+          type: number
+        current_price:
+          type: number
+        stop_loss:
+          type: number
+        take_profit:
+          type: number
+        unrealized_pnl:
+          type: number
+        opened_at:
+          type: string
+          format: date-time
+
+    JournalEntry:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        symbol:
+          type: string
+        direction:
+          $ref: '#/components/schemas/TradeDirection'
+        trade_type:
+          type: string
+          enum: [SHADOW, LIVE]
+        entry_price:
+          type: number
+        exit_price:
+          type: number
+        volume_lots:
+          type: number
+        pnl:
+          type: number
+        confidence_score:
+          type: number
+        expected_move_pips:
+          type: number
+        decision:
+          $ref: '#/components/schemas/TradeDecision'
+        opened_at:
+          type: string
+          format: date-time
+        closed_at:
+          type: string
+          format: date-time
+
+    StrategyConfig:
+      type: object
+      properties:
+        rsi_period_fast:
+          type: integer
+        rsi_period_slow:
+          type: integer
+        buy_threshold:
+          type: number
+        sell_threshold:
+          type: number
+        ma_fast_period:
+          type: integer
+        ma_slow_period:
+          type: integer
+        take_profit_percent:
+          type: number
+        stop_loss_percent:
+          type: number
+        lot_size:
+          type: number
+        risk_per_trade_percent:
+          type: number
+        daily_normal_max:
+          type: integer
+        daily_recovery_max:
+          type: integer
+
+    RiskConfig:
+      type: object
+      properties:
+        max_daily_loss:
+          type: number
+        max_open_positions:
+          type: integer
+        max_exposure_percent:
+          type: number
+        daily_safety_ceiling:
+          type: integer
+        circuit_breaker_enabled:
+          type: boolean
+
+    SystemActionResponse:
+      type: object
+      properties:
+        action:
+          type: string
+        state:
+          $ref: '#/components/schemas/CircuitBreakerState'
+        timestamp:
+          type: string
+          format: date-time
+        message:
+          type: string
+
+  responses:
+    Unauthorized:
+      description: Authentication required or failed
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    Conflict:
+      description: Resource state conflict
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    ValidationError:
+      description: Request validation failed
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    CircuitBreakerHalted:
+      description: System is in HALTED state
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    RuntimeUnavailable:
+      description: Runtime is unavailable
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+
   securitySchemes:
     BearerAuth:
       type: http
       scheme: bearer
       description: Single-operator authentication token
+
+security:
+  - BearerAuth: []
