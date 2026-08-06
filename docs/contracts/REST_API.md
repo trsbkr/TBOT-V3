@@ -95,3 +95,19 @@ No endpoint may introduce a concept that does not already exist in ADR-001–009
 
 These endpoints constitute the V3 public REST surface.
 Any addition or removal requires a new approved ADR.
+
+### RECOMMENDATION Mode Persistence Rule
+
+When `ExecutionMode = RECOMMENDATION`, every generated recommendation is automatically persisted as a **shadow trade record** for analytics, journaling, model evaluation, and audit purposes.
+
+These shadow records are tagged with:
+- `trade_type = SHADOW`
+- `execution_mode = RECOMMENDATION`
+
+They do **not** participate in:
+- Category A loss accounting
+- Recovery Authorization
+- Daily Safety Ceiling enforcement
+- Circuit Breaker trigger calculations
+
+because the bot does not own the live execution lifecycle in RECOMMENDATION mode.

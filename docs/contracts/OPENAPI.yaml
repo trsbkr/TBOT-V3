@@ -330,6 +330,11 @@ components:
           $ref: '#/components/schemas/ExecutionMode'
         circuit_breaker_state:
           $ref: '#/components/schemas/CircuitBreakerState'
+        circuit_breaker_category:
+          type: string
+          nullable: true
+          enum: [STRATEGY_FAILURE, SYSTEM_FAILURE]
+          description: Present only when circuit_breaker_state is HALTED. Null when NORMAL.
         recovery_state:
           $ref: '#/components/schemas/RecoveryState'
         uptime_seconds:
