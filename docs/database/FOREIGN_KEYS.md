@@ -1,7 +1,6 @@
 # Foreign Keys — Stage 6
-**Status:** ⏳ In Progress  
+**Status:** Frozen (Conceptual)  
 **Authority:** MAIN DEV Unified Methodology  
-
 **Actions are conceptual (RESTRICT / CASCADE / SET NULL)**
 
 | Child Table | Column | Parent Table | Parent Column | On Delete | On Update |

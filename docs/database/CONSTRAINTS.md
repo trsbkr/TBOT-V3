@@ -1,5 +1,5 @@
 # Constraints — Stage 6
-**Status:** ⏳ In Progress  
+**Status:** Frozen (Conceptual)  
 **Authority:** MAIN DEV Unified Methodology  
 
 ## CHECK Constraints
@@ -27,6 +27,3 @@ All enum columns listed in `NAMING_AND_ENUM_CONVENTIONS.md` and `ENUM_CATALOG.md
 | `trade_journal` | `trade_id` | 1:1 with trade |
 | `trades` | `broker_ticket` | Idempotent broker-side ID (NULLABLE — shadow trades have no ticket) |
 | `recommendations` | `(qualification_id, created_at)` | Prevent duplicate recommendations from same qualification |
-
-## Foreign Key Constraints
-See `FOREIGN_KEYS.md` for the full FK matrix.

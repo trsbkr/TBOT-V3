@@ -1,8 +1,7 @@
 # Conceptual Migration Sequence — Stage 6
-**Status:** ⏳ In Progress  
+**Status:** Frozen (Conceptual)  
 **Authority:** MAIN DEV Unified Methodology  
-
-The migration order is designed to satisfy FK dependencies. **No executable SQL is produced in Stage 6.**
+**Rule:** Order only — no executable migration files in Stage 6. Each step must preserve referential order (parents before children).
 
 1. **Core runtime tables**
    - `bot_instances`
