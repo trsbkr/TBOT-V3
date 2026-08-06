@@ -1,4 +1,4 @@
-# Conceptual Migration Sequence (Stage 6)
+# Conceptual Migration Sequence — Stage 6
 **Status:** ⏳ In Progress  
 **Authority:** MAIN DEV Unified Methodology  
 

@@ -1,4 +1,4 @@
-# Enum Catalog (Stage 6)
+# Enum Catalog — Stage 6
 **Status:** ⏳ In Progress  
 **Authority:** MAIN DEV Unified Methodology + ADR-007  
 

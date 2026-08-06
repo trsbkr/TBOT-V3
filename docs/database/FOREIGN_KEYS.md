@@ -1,10 +1,11 @@
-# Foreign Key Matrix (Stage 6)
+# Foreign Keys — Stage 6
 **Status:** ⏳ In Progress  
 **Authority:** MAIN DEV Unified Methodology  
 
-## Foreign Key Matrix
+**Actions are conceptual (RESTRICT / CASCADE / SET NULL)**
+
 | Child Table | Column | Parent Table | Parent Column | On Delete | On Update |
-|---|---|---|---|---|---|
+|-------------|--------|--------------|---------------|-----------|-----------|
 | `bot_state` | `bot_instance_id` | `bot_instances` | `id` | CASCADE | CASCADE |
 | `strategy_config` | `bot_instance_id` | `bot_instances` | `id` | CASCADE | CASCADE |
 | `risk_config` | `bot_instance_id` | `bot_instances` | `id` | CASCADE | CASCADE |

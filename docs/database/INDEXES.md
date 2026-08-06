@@ -1,10 +1,10 @@
-# Index Strategy (Stage 6)
+# Index Strategy — Stage 6
 **Status:** ⏳ In Progress  
 **Authority:** MAIN DEV Unified Methodology  
 
 ## Unique Indexes
 | Table | Index Name | Column(s) |
-|---|---|---|
+|-------|------------|-----------|
 | `bot_instances` | `uq_bot_instances_name` | `name` |
 | `bot_state` | `uq_bot_state_instance` | `bot_instance_id` |
 | `trade_journal` | `uq_trade_journal_trade` | `trade_id` |
@@ -14,7 +14,7 @@
 
 ## Operational Indexes
 | Table | Index Name | Column(s) | Rationale |
-|---|---|---|---|
+|-------|------------|-----------|-----------|
 | `trades` | `ix_trades_symbol_opened` | `(symbol, opened_at)` | Time-series trade queries |
 | `trades` | `ix_trades_type_opened` | `(trade_type, opened_at)` | Shadow vs. Live analytics |
 | `trades` | `ix_trades_execution_mode` | `(execution_mode, opened_at)` | **RECOMMENDATION-mode shadow filtering** |
