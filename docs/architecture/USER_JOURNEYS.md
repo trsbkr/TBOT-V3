@@ -29,3 +29,4 @@ Dashboard (Topbar Alert) → Runtime Monitoring → Identify degraded component 
 
 ## 8. Respond to Circuit Breaker Halt
 Dashboard (Red Status Indicator) → Runtime Monitoring → Confirm Category A or Category B trigger → Navigate to Risk Governance → Acknowledge halt → Initiate recovery procedures.
+> **⚠️ Important:** In RECOMMENDATION mode the operator executes trades manually. The bot records a shadow representation of each recommendation for analytics and audit purposes, but automated safety controls (Recovery Authorization and Circuit Breaker Category A accounting) do not apply to those manually executed trades.

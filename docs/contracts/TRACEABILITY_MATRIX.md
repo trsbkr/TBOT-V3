@@ -82,3 +82,8 @@
 
 This matrix is the authoritative mapping for Stage 5 audits.
 Any contract element without a row in this matrix is invalid.
+
+### Additional Contract Rules
+| Contract Element | Architectural Source |
+|---|---|
+| RECOMMENDATION shadow persistence rule | ADR-005 + ADR-009 + Stage 5 gap-fix clarification |
